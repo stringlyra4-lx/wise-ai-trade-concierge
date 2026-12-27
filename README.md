@@ -1,49 +1,49 @@
-<img src="assets/wing.svg" width="40" alt="">　**李翔 · LI XIANG**　 /　 [English version](README.en.md)
+<img src="assets/wing.svg" width="40" alt="">　**LI XIANG · 李翔**　 /　 [中文版](README.zh-CN.md)
 
-# WISE AI 跨境交易管家
+# WISE AI Trade Concierge
 
-一家小企业刚接到新订单，买家想把账期从 30 天延长到 60 天。手上还有一笔订单逾期未交割。**此时，AI 应该给出一个天数，还是先请用户核对那笔逾期订单？**
+A buyer wants 60 days to pay instead of 30. The seller already has an overdue order. **Should the assistant recommend a payment term or ask the seller to check that order first?**
 
-我把这个问题做成了一个可以操作的跨境交易原型。接入真实模型，使用模拟订单与资金。个人产品探索，与 Wise 官方无关。
+I built a working prototype for small businesses trading across borders. It uses a live AI model with simulated funds and orders. This is an independent product study, unaffiliated with Wise.
 
-[体验双语 MVP](https://www.lishone.xyz/mvp/)　·　[交互演示](https://www.lishone.xyz/wise.html)　·　[为什么选择 Wise](https://www.lishone.xyz/why-wise.html)　·　[个人主页](https://github.com/stringlyra4-lx)
+[Try the bilingual demo](https://www.lishone.xyz/mvp/)　·　[Walkthrough in Chinese](https://www.lishone.xyz/wise.html)　·　[Research in Chinese](https://www.lishone.xyz/why-wise.html)　·　[Profile](https://github.com/stringlyra4-lx)
 
-## 用 12 笔订单走一遍
+## Try it with 12 orders
 
-<img align="right" width="185" src="assets/demo.webp" alt="演示工作区初始界面，模拟账户余额为 3,000 新加坡元">
+<img align="right" width="185" src="assets/demo.webp" alt="Demo account before loading the sample orders, showing SGD 3,000 available">
 
-1. 打开 **AI 跨境管家**，确认载入 **12 笔样例订单**。右图是载入前的模拟账户首页。重复载入时，系统会保留原有交易并跳过已加入的样例。
-2. 授权读取订单，问「哪些订单到期了还没交割？」在这组样例里，**6 笔待交割，其中 1 笔已逾期**。打开订单明细，核对报告里的状态和日期。
-3. 带着一笔新订单进入账期评估，补齐金额、货物类型与风险信息。观察逾期订单如何影响推荐，再回到订单列表核对原因。
+1. Open **AI Trade Concierge** and confirm the import of **12 sample orders**. The screenshot shows the starting balance. Existing trades stay in the workspace. Loading the samples twice will skip duplicates.
+2. Allow access to order data and ask, “Which orders are overdue?” Of the **six sample orders awaiting settlement, one is overdue**. Check the date and status against the order details.
+3. Start a new order, enter the amount, goods and risk details, and request a payment term assessment. Check how the existing overdue order affects the result.
 
 <br clear="right">
 
-## 我做了哪些决定
+## What I designed
 
-我从已有交易原型出发，定义了三个任务，设计了数据授权与确认流程，并借助 AI 编程工具完成前后端迭代和验收。最重要的设计选择是把计算、解释和最终决定交给不同的参与者。
+Starting from an existing trade prototype, I defined three tasks, designed the consent and confirmation flows, and used AI coding tools to iterate on the interface, backend and acceptance tests. I separated the calculations from the model’s explanation so users can check the figures before acting.
 
-| 用户要做的事 | 程序核对什么 | AI 如何帮忙 |
+| Task | What the application checks | How the assistant helps |
 | --- | --- | --- |
-| 查汇率 | 币种、欧洲央行参考日期和数据是否过期 | 解释参考汇率的适用范围，提示用户查看来源 |
-| 查订单 | 用户授权后，汇总订单状态、预留资金和到期时间 | 解释哪些订单需要优先关注，引导用户核对明细 |
-| 选账期 | 比较 30、60、90 天方案。关键信息缺失或风险过高时暂停推荐 | 解释为什么暂停、还需要补充什么，以及下一步可以查什么 |
+| Look up an exchange rate | Currency coverage, date and freshness of ECB reference data | Explains what the rate represents and links to the source |
+| Review open orders | Status, funds on hold and due dates in the authorized workspace | Highlights orders that need attention and points to their details |
+| Compare payment terms | Evaluates 30, 60 and 90 days. Withholds a recommendation if risk is high or key information is missing | Explains what prevented a recommendation and what the user can check next |
 
-**一个容易算错的细节**　如果工作区显示可用余额为 2,500 新加坡元，另有 500 元已经预留，再扣一次就会低估可用资金。测试用例把这两项分开展示。评估一笔 500 元的新订单时，示例方案的最低余额为 2,000 元。
+**A balance calculation worth testing.** An account has SGD 2,500 available and SGD 500 already reserved. Subtracting the reserve again would understate the available funds. The test keeps those figures separate. A new SGD 500 order leaves a minimum balance of SGD 2,000 in the example scenario.
 
-**用户保留决定权**　用户可以撤销数据授权。发送给模型的业务摘要排除企业标识和票据正文。应用账期前，服务端重新检查余额与订单草稿，聊天本身不会触发放款。
+**Who makes the decision?** The user controls access and can revoke it. The model receives a summary that excludes company identifiers and document contents. The server rechecks the latest balance and draft before applying a term. A chat message alone cannot release funds.
 
-## 如何验证
+## Verification
 
-本地运行了 **7 组助手自动化测试，全部通过**。其中三项直接对应用户可能遇到的问题。
+All **seven local assistant test groups passed**. Three checks illustrate how the prototype handles common failure modes.
 
-| 情况 | 验证结果 |
+| Scenario | Observed behavior |
 | --- | --- |
-| 连续载入两次样例 | 样例只增加一次，原有订单与授权设置保留 |
-| 模型服务中断 | 用户能看到失败提示，程序计算的报告仍可查看 |
-| 订单已经逾期 | 评估显示逾期原因，推荐账期留空 |
+| Load the sample set twice | Only one set is added. Existing orders and consent settings are preserved. |
+| Model service fails | The failure is visible and the calculated report remains available. |
+| An overdue order is present | The assessment flags the overdue order and leaves the recommendation empty. |
 
-下一步想请中小企业经营者分别用订单列表和 AI 报告找出同一笔逾期订单，记录完成时间、核对次数，以及能否准确说出暂停推荐的原因。真实用户收益仍待验证。
+For the next study, I would ask small business operators to find the same overdue order using the order list and the AI report. I would measure completion time, count how often they cross-check the details and ask them to explain why the recommendation was withheld. The impact on real users is still an open question.
 
-**原型实现**　React · TypeScript · Node.js · Cloudflare Workers AI
+**Prototype stack**　React · TypeScript · Node.js · Cloudflare Workers AI
 
-本仓库公开产品案例、演示截图和验证记录。源码、运行配置与业务数据留在原项目中。
+This repository shares the case study, a demo screenshot and test results. The implementation, deployment configuration and workspace data stay in the original project.

@@ -1,4 +1,4 @@
-<img src="assets/wing.svg" width="40" alt="">　**LI XIANG · 李翔**　 /　 [中文版](README.md)
+<img src="assets/wing.svg" width="40" alt="">　**LI XIANG · 李翔**　 /　 [中文版](README.zh-CN.md)
 
 # WISE AI Trade Concierge
 
